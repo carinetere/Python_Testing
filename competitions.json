@@ -9,6 +9,18 @@
             "name": "Fall Classic",
             "date": "2020-10-22 13:30:00",
             "numberOfPlaces": "13"
+        },
+
+        {
+            "name": "Autaumn Fest",
+            "date": "2025-9-30 15:30:00",
+            "numberOfPlaces": "13"
+        },
+
+         {
+            "name": "Final Classic",
+            "date": "2025-10-01 13:30:00",
+            "numberOfPlaces": "13"
         }
     ]
 }
