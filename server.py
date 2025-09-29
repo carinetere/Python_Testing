@@ -1,5 +1,6 @@
 import json
 from flask import Flask,render_template,request,redirect,flash,url_for
+from datetime import datetime
 
 
 def loadClubs():
@@ -27,7 +28,12 @@ def index():
 @app.route('/showSummary',methods=['POST'])
 def showSummary():
     club = [club for club in clubs if club['email'] == request.form['email']][0]
-    return render_template('welcome.html',club=club,competitions=competitions)
+    current_date = datetime.now()
+    upcoming_competitions = [
+        comp for comp in competitions 
+        if datetime.strptime(comp['date'], '%Y-%m-%d %H:%M:%S') > current_date
+    ]
+    return render_template('welcome.html',club=club,competitions=upcoming_competitions)
 
 
 @app.route('/book/<competition>/<club>')
