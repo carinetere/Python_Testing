@@ -46,8 +46,18 @@ def purchasePlaces():
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
     placesRequired = int(request.form['places'])
-    competition['numberOfPlaces'] = int(competition['numberOfPlaces'])-placesRequired
-    flash('Great-booking complete!')
+
+    cost = placesRequired
+
+    if cost > int(club['points']):
+        flash(f'You don\'t have enough points! You have {club["points"]} points but need {cost}.')
+        return render_template('welcome.html', club=club, competitions=competitions)
+    
+    if placesRequired > int(competition['numberOfPlaces']):
+        flash(f'Not enough places available! Only {competition["numberOfPlaces"]} places left.')
+        return render_template('welcome.html', club=club, competitions=competitions)
+    
+    flash(f'Great! You booked {placesRequired} places.')
     return render_template('welcome.html', club=club, competitions=competitions)
 
 
