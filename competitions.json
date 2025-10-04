@@ -13,14 +13,14 @@
 
         {
             "name": "Autaumn Fest",
-            "date": "2025-9-30 15:30:00",
-            "numberOfPlaces": "13"
+            "date": "2025-10-30 15:30:00",
+            "numberOfPlaces": "25"
         },
 
          {
             "name": "Final Classic",
-            "date": "2025-10-01 13:30:00",
-            "numberOfPlaces": "13"
+            "date": "2025-10-15 13:30:00",
+            "numberOfPlaces": "40"
         }
     ]
 }
