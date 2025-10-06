@@ -89,6 +89,10 @@ def purchasePlaces():
     
     return render_template('welcome.html', club=club, competitions=upcoming_competitions)
 
+@app.route('/demo-grid')
+def demoGrid():
+    return render_template('demo_grid.html', clubs=clubs, competitions=upcoming_competitions)
+
 
 # TODO: Add route for points display
 
