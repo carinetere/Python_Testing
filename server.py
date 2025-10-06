@@ -59,33 +59,41 @@ def purchasePlaces():
 
     MAX_PLACES_PER_BOOKING = 12
 
-    # ✅ NOUVELLE VALIDATION : Vérifier que le nombre est positif
+    # Validation : nombre de places positif
     if placesRequired <= 0:
         flash('You must book at least 1 place!')
         return render_template('welcome.html', club=club, competitions=upcoming_competitions)
 
+    # Vérifier si le concours est complet
     if int(competition['numberOfPlaces']) == 0:
-        flash('Sorry, this competition is full. No places available.')
+        flash(f'❌ Sorry, {competition["name"]} is completely full. No places available.')
         return render_template('welcome.html', club=club, competitions=upcoming_competitions)
     
+    # Vérifier la limite de 12 places
     if placesRequired > MAX_PLACES_PER_BOOKING:
-        flash(f'You cannot book more than {MAX_PLACES_PER_BOOKING} places per competition!')
+        flash(f'❌ You cannot book more than {MAX_PLACES_PER_BOOKING} places per competition!')
         return render_template('welcome.html', club=club, competitions=upcoming_competitions)
 
+    # Vérifier si le club a assez de points
     if cost > int(club['points']):
-        flash(f'You don\'t have enough points! You have {club["points"]} points but need {cost}.')
+        flash(f'❌ Not enough points! You have {club["points"]} points but need {cost} points.')
         return render_template('welcome.html', club=club, competitions=upcoming_competitions)
     
+    # Vérifier s'il reste assez de places
     if placesRequired > int(competition['numberOfPlaces']):
-        flash(f'Not enough places available! Only {competition["numberOfPlaces"]} places left.')
+        flash(f'❌ Not enough places available! Only {competition["numberOfPlaces"]} place(s) left in {competition["name"]}.')
         return render_template('welcome.html', club=club, competitions=upcoming_competitions)
     
-    # Deduct the points and places
-    competition['numberOfPlaces'] = int(competition['numberOfPlaces']) - placesRequired
-    club['points'] = int(club['points']) - cost
+    # ✅ TOUT EST BON : Déduire les points et les places
+    old_points = int(club['points'])
+    old_places = int(competition['numberOfPlaces'])
     
-    # Confirmation message with details
-    flash(f'Booking confirmed! You have successfully booked {placesRequired} place(s) for {competition["name"]}. {cost} point(s) have been deducted. You now have {club["points"]} points remaining.')
+    competition['numberOfPlaces'] = old_places - placesRequired
+    club['points'] = old_points - cost
+    
+    # ✅ MESSAGE DE CONFIRMATION avec détails
+    flash(f'✅ Booking confirmed! You have successfully booked {placesRequired} place(s) for {competition["name"]}.')
+    flash(f'💰 {cost} point(s) deducted. Previous balance: {old_points} points → New balance: {club["points"]} points.')
     
     return render_template('welcome.html', club=club, competitions=upcoming_competitions)
 
