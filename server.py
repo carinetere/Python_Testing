@@ -59,6 +59,11 @@ def purchasePlaces():
 
     MAX_PLACES_PER_BOOKING = 12
 
+    # ✅ NOUVELLE VALIDATION : Vérifier que le nombre est positif
+    if placesRequired <= 0:
+        flash('You must book at least 1 place!')
+        return render_template('welcome.html', club=club, competitions=upcoming_competitions)
+
     if int(competition['numberOfPlaces']) == 0:
         flash('Sorry, this competition is full. No places available.')
         return render_template('welcome.html', club=club, competitions=upcoming_competitions)
